@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sumedha Tripathi — Marketing & Content Professional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #16120e;
+      --warm: #f6efe5;
+      --cream: #fdf9f3;
+      --gold: #b8843a;
+      --gold-light: #d4a96a;
+      --gold-pale: #f0dbb8;
+      --muted: #7a6a5a;
+      --border: rgba(184,132,58,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-left {
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 72px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 70%, rgba(184,132,58,0.1) 0%, transparent 65%);
+    }
+
+    .hero-monogram {
+      position: absolute;
+      top: -30px;
+      right: -20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 260px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.025);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 22px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 36px;
+      height: 1px;
+      background: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 4.5vw, 76px);
+      font-weight: 400;
+      color: #fff;
+      line-height: 1.06;
+      position: relative;
+    }
+
+    .hero-name span {
+      display: block;
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.42);
+      margin-top: 28px;
+      max-width: 300px;
+      line-height: 1.75;
+      font-weight: 300;
+      position: relative;
+    }
+
+    .hero-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 48px;
+      position: relative;
+    }
+
+    .hero-contact a {
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-contact a:hover { color: var(--gold-light); }
+
+    .hero-right {
+      background: var(--warm);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 72px 60px;
+      position: relative;
+      border-left: 1px solid var(--border);
+    }
+
+    .now-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(184,132,58,0.1);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 6px 16px;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 36px;
+      width: fit-content;
+    }
+
+    .now-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .current-block {
+      margin-bottom: 56px;
+    }
+
+    .current-company {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .current-title {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+      letter-spacing: 0.06em;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px 40px;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 100;
+      padding: 24px 44px;
+      display: flex;
+      gap: 32px;
+      mix-blend-mode: normal;
+    }
+
+    nav a {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--gold-light); }
+
+    /* ── SECTION SCAFFOLDING ── */
+    section { padding: 100px 0; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 52px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 52px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-label::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      background: var(--border);
+      max-width: 80px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--cream); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 3vw, 46px);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .about-headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .about-body {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .about-body p + p { margin-top: 18px; }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 32px;
+    }
+
+    .pill {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      color: var(--muted);
+      background: transparent;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--ink); }
+
+    #experience .section-label { color: var(--gold-light); }
+    #experience .section-label::after { background: rgba(255,255,255,0.08); }
+
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 40px;
+      padding: 44px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      align-items: start;
+    }
+
+    .exp-item:first-child { border-top: 1px solid rgba(255,255,255,0.06); }
+
+    .exp-meta {}
+
+    .exp-date {
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .exp-co {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: #fff;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+
+    .exp-role {
+      font-size: 11px;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+    }
+
+    .exp-content {}
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .exp-bullets li {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      font-weight: 300;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .highlight {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    /* ── IMPACT NUMBERS ── */
+    #impact {
+      background: var(--gold);
+      padding: 80px 0;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .impact-item {
+      text-align: center;
+      padding: 0 24px;
+      border-right: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .impact-item:last-child { border-right: none; }
+
+    .impact-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      color: var(--ink);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .impact-label {
+      font-size: 12px;
+      color: rgba(22,18,14,0.6);
+      margin-top: 10px;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+
+    /* ── FREELANCE ── */
+    #creative { background: var(--warm); }
+
+    .creative-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .creative-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 36px 32px;
+      border-radius: 2px;
+    }
+
+    .creative-card-label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .creative-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .creative-card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--cream); }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .edu-card {
+      padding: 44px 40px;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--gold);
+    }
+
+    .edu-year {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .edu-school {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .edu-degree {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .edu-note {
+      font-size: 12px;
+      color: var(--gold);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* ── TOOLS ── */
+    #tools { background: var(--warm); padding: 80px 0; }
+
+    .tools-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tool-tag {
+      font-size: 12px;
+      padding: 8px 18px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 72px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.15);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold-light); }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(255,255,255,0.15);
+      margin-top: 48px;
+      text-align: center;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { padding: 60px 40px; }
+      .hero-left { padding: 60px 40px; min-height: 65vh; }
+      nav { display: none; }
+      .about-grid, .edu-grid { grid-template-columns: 1fr; gap: 40px; }
+      .exp-item { grid-template-columns: 1fr; gap: 16px; }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+      .impact-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 32px; }
+      .creative-grid { grid-template-columns: 1fr; }
+      .container { padding: 0 28px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 32px; }
+      .footer-links { align-items: flex-start; }
+    }
+
+    /* ── FADE-IN ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#experience">Work</a>
+    <a href="#creative">Creative</a>
+    <a href="#education">Education</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-monogram">ST</div>
+      <div class="hero-eyebrow">Marketing & Content</div>
+      <h1 class="hero-name">
+        Sumedha<br />
+        <span>Tripathi</span>
+      </h1>
+      <p class="hero-desc">
+        7+ years building brand narratives, scaling content verticals, and driving measurable commercial outcomes across media, travel, and live events.
+      </p>
+      <div class="hero-contact">
+        <a href="mailto:sumedhatripathi14@gmail.com">sumedhatripathi14@gmail.com</a>
+        <a href="tel:+919625431233">+91 96254 31233</a>
+        <a href="https://www.linkedin.com/in/sumedha-tripathi-ab6608140/" target="_blank">LinkedIn Profile →</a>
+        <span style="font-size:12px; color:rgba(255,255,255,0.2); letter-spacing:0.04em;">Gurgaon, India</span>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="now-badge">Currently</div>
+      <div class="current-block">
+        <div class="current-company">Masters Union</div>
+        <div class="current-title">PGP — Tech & Business Management · Rajni Thethi Scholar</div>
+      </div>
+      <div class="stats-grid">
+        <div>
+          <div class="stat-num">7+</div>
+          <div class="stat-label">Years of experience</div>
+        </div>
+        <div>
+          <div class="stat-num">1M+</div>
+          <div class="stat-label">Monthly visits scaled at IndiaTimes</div>
+        </div>
+        <div>
+          <div class="stat-num">2K+</div>
+          <div class="stat-label">Content assets delivered</div>
+        </div>
+        <div>
+          <div class="stat-num">4%</div>
+          <div class="stat-label">YoY conversion lift at MakeMyTrip</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-label">About</div>
+      <div class="about-grid fade-up">
+        <div>
+          <h2 class="about-headline">
+            Narratives that<br />
+            <em>move people</em><br />
+            and metrics.
+          </h2>
+        </div>
+        <div>
+          <div class="about-body">
+            <p>I'm a marketing and content professional who lives at the intersection of storytelling and strategy. Whether it's growing a content vertical from zero to a million monthly visitors, building a video initiative that moves organic pageviews, or launching a new homepage product that generates real revenue — I believe the best work makes both the reader and the business feel something.</p>
+            <p>My background spans creative media, travel, music, F&B, and live events. That breadth is intentional. Every industry teaches you a different kind of audience, and understanding audiences is the only skill that compounds forever.</p>
+            <p>Currently deepening my edge in tech and business at Masters Union, where I won the Rajni Thethi Scholarship for Women and the Boardroom Strategy Parliamentary Debate.</p>
+          </div>
+          <div class="pills">
+            <span class="pill">Content Marketing</span>
+            <span class="pill">Brand Strategy</span>
+            <span class="pill">GTM Execution</span>
+            <span class="pill">SEO & Organic Growth</span>
+            <span class="pill">Performance Marketing</span>
+            <span class="pill">Influencer Marketing</span>
+            <span class="pill">CRO & A/B Testing</span>
+            <span class="pill">Campaign Management</span>
+            <span class="pill">Data-driven Storytelling</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT STRIP -->
+  <section id="impact" style="padding:80px 0;">
+    <div class="container">
+      <div class="impact-grid fade-up">
+        <div class="impact-item">
+          <div class="impact-num">40%</div>
+          <div class="impact-label">Organic traffic growth<br/>at ScoopWhoop</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-num">30%</div>
+          <div class="impact-label">Rise in branded<br/>content pick-up</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-num">₹3L+</div>
+          <div class="impact-label">Incremental revenue<br/>via BrandStore launch</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-num">25%</div>
+          <div class="impact-label">Audience engagement lift<br/>via experiential work</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-label">Work Experience</div>
+      <div class="exp-list">
+
+        <div class="exp-item fade-up">
+          <div class="exp-meta">
+            <div class="exp-date">Apr 2024 – Jun 2025</div>
+            <div class="exp-co">MakeMyTrip</div>
+            <div class="exp-role">Senior Content Executive</div>
+          </div>
+          <div class="exp-content">
+            <ul class="exp-bullets">
+              <li>Owned GTM and content strategy for the Hotels vertical, achieving a <span class="highlight">4% YoY uplift in conversion rate</span> through full-funnel optimisation.</li>
+              <li>Led the Treels short-form video initiative end-to-end — 15+ videos, <span class="highlight">3.5% increase in organic pageviews</span>.</li>
+              <li>Conceptualised and launched BrandStore, a homepage placement product that lifted partner conversions by 1.28% and generated <span class="highlight">₹3L+ in incremental revenue</span>.</li>
+              <li>Built the Brand Salience feature, capturing <span class="highlight">2.5% of hotel-detail page traffic</span> and establishing a new top-of-funnel acquisition channel.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item fade-up">
+          <div class="exp-meta">
+            <div class="exp-date">May 2021 – Mar 2024</div>
+            <div class="exp-co">IndiaTimes</div>
+            <div class="exp-role">Senior Content Writer</div>
+          </div>
+          <div class="exp-content">
+            <ul class="exp-bullets">
+              <li>Relaunched and grew the Lifestyle content vertical to <span class="highlight">1M+ monthly visits</span> within 18 months, underpinned by a data-led editorial strategy.</li>
+              <li>Delivered <span class="highlight">2,000+ branded and editorial content assets</span> with 95% KPI adherence across revenue and engagement metrics.</li>
+              <li>Partnered with 10+ brand and social teams to develop integrated campaign roadmaps, aligning content output with commercial objectives.</li>
+              <li>Applied real-time trend analysis and audience insights to increase <span class="highlight">branded content pick-up by 30%</span> across digital and social channels.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item fade-up">
+          <div class="exp-meta">
+            <div class="exp-date">May 2019 – May 2021</div>
+            <div class="exp-co">ScoopWhoop</div>
+            <div class="exp-role">Senior Content Writer</div>
+          </div>
+          <div class="exp-content">
+            <ul class="exp-bullets">
+              <li>Grew organic traffic by <span class="highlight">40% through an SEO-first content strategy</span> encompassing keyword research, on-page optimisation, and audience segmentation.</li>
+              <li>Published 300+ editorial pieces across lifestyle, culture, and entertainment verticals, consistently meeting advertiser and audience KPIs.</li>
+              <li>Analysed 20+ performance KPIs with the analytics team, translating insights into content strategies that improved <span class="highlight">CTR by 15%</span>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item fade-up">
+          <div class="exp-meta">
+            <div class="exp-date">Nov 2018 – Feb 2019</div>
+            <div class="exp-co">EatTreat Media</div>
+            <div class="exp-role">Artist & Content Manager</div>
+          </div>
+          <div class="exp-content">
+            <ul class="exp-bullets">
+              <li>Managed the influencer marketing pipeline — negotiated 10+ creator contracts and executed 3 UGC campaigns for F&B brand clients.</li>
+              <li>Conceptualised <span class="highlight">5+ branded experiential activations</span> that increased platform audience engagement by 25%.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item fade-up">
+          <div class="exp-meta">
+            <div class="exp-date">Feb 2018 – Oct 2018</div>
+            <div class="exp-co">Big Bad Wolf</div>
+            <div class="exp-role">Artist & Content Manager</div>
+          </div>
+          <div class="exp-content">
+            <ul class="exp-bullets">
+              <li>Programmed 10+ artist performances and secured 10+ branded partnerships across music festivals, comedy shows, art events, and weddings.</li>
+              <li>Executed 12+ integrated marketing campaigns driving <span class="highlight">20% growth in brand partner engagement</span>.</li>
+              <li>Oversaw talent relations and social media for artists including comedian Sanjay Rajoura and musician Kamakshi Khanna.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item fade-up">
+          <div class="exp-meta">
+            <div class="exp-date">Aug 2017 – Jan 2018</div>
+            <div class="exp-co">PureLogic Labs</div>
+            <div class="exp-role">Editor & PR Manager</div>
+          </div>
+          <div class="exp-content">
+            <ul class="exp-bullets">
+              <li>Developed and executed a PR and content strategy that secured <span class="highlight">editorial coverage across 10+ publications</span>.</li>
+              <li>Organised 6+ offline brand activations attracting <span class="highlight">2,000+ attendees</span> and cultivating key industry partnerships.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATIVE & FREELANCE -->
+  <section id="creative">
+    <div class="container">
+      <div class="section-label">Creative & Freelance</div>
+      <div class="creative-grid fade-up">
+
+        <div class="creative-card">
+          <div class="creative-card-label">Jul – Sep 2025 · Founder</div>
+          <div class="creative-card-title">Dropshipping Operations</div>
+          <div class="creative-card-desc">Founded and operated a D2C dropshipping business generating ₹1.6L in revenue. Activated a physical retail presence at Cyber Hub Dropshipping Mela (₹85K+ in direct sales) and achieved 100+ customer conversions across digital and in-person channels.</div>
+        </div>
+
+        <div class="creative-card">
+          <div class="creative-card-label">Jan 2014 – Dec 2017 · OML</div>
+          <div class="creative-card-title">NH7 Weekender — Stage & Marketing</div>
+          <div class="creative-card-desc">Planned and activated integrated marketing campaigns for NH7 Weekender Delhi. Oversaw live production for the Bacardi Rock Stage across 3+ years, coordinating artist logistics, technical requirements, and on-ground brand experience.</div>
+        </div>
+
+        <div class="creative-card">
+          <div class="creative-card-label">Jan 2017 – Nov 2018 · Freelance</div>
+          <div class="creative-card-title">Rock Street Journal</div>
+          <div class="creative-card-desc">Authored 10+ long-form features championing emerging artists and raising the profile of India's independent music ecosystem. Conducted 10+ artist interviews that shaped editorial narratives and strengthened the publication's brand identity.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <div class="section-label">Education</div>
+      <div class="edu-grid fade-up">
+
+        <div class="edu-card">
+          <div class="edu-year">2025 – Present</div>
+          <div class="edu-school">Masters Union</div>
+          <div class="edu-degree">PGP in Tech and Business Management<br />Gurgaon</div>
+          <div class="edu-note">
+            Rajni Thethi Scholarship for Women<br />
+            Winner — Boardroom Strategy Parliamentary Debate
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-year">2012 – 2017</div>
+          <div class="edu-school">Vivekananda Institute</div>
+          <div class="edu-degree">BA LLB (Hons.)<br />New Delhi</div>
+          <div class="edu-note">Head of Cultural Committee</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools" style="padding:80px 0;">
+    <div class="container">
+      <div class="section-label">Tools</div>
+      <div class="tools-list fade-up">
+        <span class="tool-tag">Google Analytics</span>
+        <span class="tool-tag">Google Search Console</span>
+        <span class="tool-tag">Ahrefs</span>
+        <span class="tool-tag">SEMrush</span>
+        <span class="tool-tag">Keyword Planner</span>
+        <span class="tool-tag">Meta Business Suite</span>
+        <span class="tool-tag">WordPress</span>
+        <span class="tool-tag">Excel</span>
+        <span class="tool-tag">Outlook</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-name">Sumedha Tripathi</div>
+        <div class="footer-links">
+          <a href="mailto:sumedhatripathi14@gmail.com">sumedhatripathi14@gmail.com</a>
+          <a href="tel:+919625431233">+91 96254 31233</a>
+          <a href="https://www.linkedin.com/in/sumedha-tripathi-ab6608140/" target="_blank">LinkedIn →</a>
+        </div>
+      </div>
+      <div class="footer-copy">© 2025 Sumedha Tripathi · Gurgaon, India</div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
